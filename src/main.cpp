@@ -7,6 +7,10 @@
 const char* ssid = "SSID";
 const char* heslo = "heslo";
 
+const char* mqtt_user = "user";
+const char* mqtt_heslo = "heslo";
+const char* mqtt_klient_id = "ID";
+
 #define mqtt_adresa (192,168,68,57); 
 #define mqtt_port 1883;
 
@@ -74,7 +78,7 @@ void mqtt_pripojeni()
     {
       Serial.println("pokus o připojení k mqtt");
       //(klient pod kterym se hlasi brokeru, user, heslo)
-    if(mqttClient.connect("ID", "user", "heslo" ))
+    if(mqttClient.connect(mqtt_klient_id, mqtt_user, mqtt_heslo))
     {
       Serial.println("Připojeno k MQTT a odeslána zpráva");
       mqttClient.publish("testTopic", "Zpráva od ESP32");
